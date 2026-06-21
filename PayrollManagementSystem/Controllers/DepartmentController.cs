@@ -11,10 +11,9 @@ namespace PayrollManagementSystem.Controllers
 
         public IActionResult Index()
         {
-            ViewBag.Departments =
-                db.GetDepartments();
+            ViewBag.Departments = db.GetDepartments();
 
-            return View();
+            return View(new DepartmentModel());
         }
 
         [HttpPost]
@@ -36,15 +35,11 @@ namespace PayrollManagementSystem.Controllers
 
         public IActionResult Edit(int id)
         {
-            DepartmentModel obj =
-                db.GetDepartmentById(id);
+            DepartmentModel obj = db.GetDepartmentById(id);
 
-            ViewBag.Departments =
-                db.GetDepartments();
+            ViewBag.Departments = db.GetDepartments();
 
-            return View(
-                "Index",
-                obj);
+            return View("Index", obj);
         }
 
         public IActionResult Delete(int id)
