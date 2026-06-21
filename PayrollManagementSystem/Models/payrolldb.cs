@@ -57,5 +57,156 @@ namespace PayrollManagementSystem.Models
 
             return user;
         }
+
+        public int InsertDepartment(DepartmentModel obj)
+        {
+            SqlCommand cmd =
+                new SqlCommand(
+                "sp_InsertDepartment",
+                con);
+
+            cmd.CommandType =
+                CommandType.StoredProcedure;
+
+            cmd.Parameters.AddWithValue(
+                "@DepartmentName",
+                obj.DepartmentName);
+
+            con.Open();
+
+            int i = cmd.ExecuteNonQuery();
+
+            con.Close();
+
+            return i;
+        }
+
+        public List<DepartmentModel> GetDepartments()
+        {
+            List<DepartmentModel> list =
+                new List<DepartmentModel>();
+
+            SqlCommand cmd =
+                new SqlCommand(
+                "sp_SelectDepartment",
+                con);
+
+            cmd.CommandType =
+                CommandType.StoredProcedure;
+
+            con.Open();
+
+            SqlDataReader dr =
+                cmd.ExecuteReader();
+
+            while (dr.Read())
+            {
+                DepartmentModel obj =
+                    new DepartmentModel();
+
+                obj.DepartmentId =
+                    Convert.ToInt32(
+                    dr["DepartmentId"]);
+
+                obj.DepartmentName =
+                    dr["DepartmentName"].ToString();
+
+                list.Add(obj);
+            }
+
+            con.Close();
+
+            return list;
+        }
+
+        public int DeleteDepartment(int id)
+        {
+            SqlCommand cmd =
+                new SqlCommand(
+                "sp_DeleteDepartment",
+                con);
+
+            cmd.CommandType =
+                CommandType.StoredProcedure;
+
+            cmd.Parameters.AddWithValue(
+                "@Id",
+                id);
+
+            con.Open();
+
+            int i =
+                cmd.ExecuteNonQuery();
+
+            con.Close();
+
+            return i;
+        }
+
+        public DepartmentModel GetDepartmentById(int id)
+        {
+            DepartmentModel obj =
+                new DepartmentModel();
+
+            SqlCommand cmd =
+                new SqlCommand(
+                "sp_SelectDepartmentById",
+                con);
+
+            cmd.CommandType =
+                CommandType.StoredProcedure;
+
+            cmd.Parameters.AddWithValue(
+                "@Id",
+                id);
+
+            con.Open();
+
+            SqlDataReader dr =
+                cmd.ExecuteReader();
+
+            if (dr.Read())
+            {
+                obj.DepartmentId =
+                    Convert.ToInt32(
+                    dr["DepartmentId"]);
+
+                obj.DepartmentName =
+                    dr["DepartmentName"].ToString();
+            }
+
+            con.Close();
+
+            return obj;
+        }
+
+        public int UpdateDepartment(
+    DepartmentModel obj)
+        {
+            SqlCommand cmd =
+                new SqlCommand(
+                "sp_UpdateDepartment",
+                con);
+
+            cmd.CommandType =
+                CommandType.StoredProcedure;
+
+            cmd.Parameters.AddWithValue(
+                "@Id",
+                obj.DepartmentId);
+
+            cmd.Parameters.AddWithValue(
+                "@DepartmentName",
+                obj.DepartmentName);
+
+            con.Open();
+
+            int i =
+                cmd.ExecuteNonQuery();
+
+            con.Close();
+
+            return i;
+        }
     }
 }

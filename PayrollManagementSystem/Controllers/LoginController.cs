@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using PayrollManagementSystem.Models;
-using System.Data.SqlClient;
 
 namespace PayrollManagementSystem.Controllers
 {
